@@ -18,7 +18,19 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
   ]);
   const pick = orderStatuses.includes(status as OrderStatus) ? (status as OrderStatus) : null;
   const list = pick ? all.filter((o) => o.status === pick) : all;
-  const won = all.filter((o) => ['building', 'done'].includes(o.status));
+  const building = all.filter((o) => o.status === 'building');
+  const done = all.filter((o) => o.status === 'done');
+  // Adds up one amount per currency, so MYR and IDR never land in the same total.
+  const sumBy = (orders: Order[], pick: (o: Order) => number) => {
+    const parts = currencies
+      .map((c) => [c, orders.filter((o) => o.currency === c).reduce((a, o) => a + pick(o), 0)] as const)
+      .filter(([, total]) => total > 0);
+    return parts.length ? (
+      parts.map(([c, total]) => <strong key={c}>{money(total, c)}</strong>)
+    ) : (
+      <strong>0</strong>
+    );
+  };
   return (
     <>
       <h1>Pesanan</h1>
@@ -42,15 +54,12 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
           <strong>{all.filter((o) => o.status === 'building').length}</strong>
         </div>
         <div className="card">
-          <span className="muted">Nilai yang DP-nya udah di-ACC</span>
-          {won.length ? (
-            currencies.map((c) => {
-              const t = won.filter((o) => o.currency === c).reduce((a, o) => a + o.total, 0);
-              return t ? <strong key={c}>{money(t, c)}</strong> : null;
-            })
-          ) : (
-            <strong>0</strong>
-          )}
+          <span className="muted">DP udah masuk (lagi dikerjain)</span>
+          {sumBy(building, (o) => o.deposit)}
+        </div>
+        <div className="card">
+          <span className="muted">Udah lunas (selesai)</span>
+          {sumBy(done, (o) => o.total)}
         </div>
       </div>
       <div className="card">
