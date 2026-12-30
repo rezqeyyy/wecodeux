@@ -7,6 +7,7 @@ import { requireAdmin } from '@/server/auth';
 import { getSettings } from '@/server/repositories/config';
 import { hasDatabase } from '@/server/supabase';
 
+export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Admin', robots: { index: false } };
 
 export default async function Panel({ children }: { children: ReactNode }) {
