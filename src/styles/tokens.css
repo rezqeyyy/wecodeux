@@ -1,0 +1,19 @@
+/* Idea: pixels resolve into an interface. Code becomes UX.
+   Violet and night fields carry the brand, white panels carry the reading. */
+:root {
+  color-scheme: light;
+  --night: #0b0930;
+  --violet: #6a3df0;
+  --lilac: #c9b8ff;
+  --mist: #f2eeff;
+  --ink: #130e38;
+  --muted: #5d5780;
+  --line: #ddd6f3;
+  --white: #fff;
+  --peach: #ffb59e;
+  --nav: 74px; /* height of the menu bar */
+  --r: 24px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gut: clamp(18px, 3.4vw, 52px);
+  --gap: clamp(72px, 9vw, 140px);
+}

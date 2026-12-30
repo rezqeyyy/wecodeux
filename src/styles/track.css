@@ -1,0 +1,220 @@
+/* order tracking */
+.track-intro {
+  margin-bottom: 24px;
+}
+.track-form {
+  max-width: 460px;
+}
+.track-form input {
+  text-transform: uppercase;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.track-form .btn {
+  width: 100%;
+}
+.stages {
+  margin: 26px 0 18px;
+}
+.stages li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 0 16px;
+  padding: 16px 0;
+  border-top: 2px solid var(--line);
+}
+.stages li::before {
+  content: '';
+  grid-row: 1/3;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 2px #8b82b5;
+}
+.stages .is-done::before {
+  background: var(--violet)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5'%3E%3Cpath fill='%23fff' d='M0 2h1v1H0zM1 3h1v1H1zM2 4h1v1H2zM3 3h1v1H3zM4 2h1v1H4zM5 1h1v1H5zM6 0h1v1H6z'/%3E%3C/svg%3E")
+    center/15px no-repeat;
+  box-shadow: none;
+}
+.stages .is-now::before {
+  background: conic-gradient(var(--violet) 0 0) center/12px 12px no-repeat;
+  box-shadow: inset 0 0 0 3px var(--violet);
+  animation: stage-blink 1.6s steps(3) infinite alternate;
+}
+@keyframes stage-blink {
+  to {
+    background-size: 20px 20px;
+  }
+}
+.stages h3 {
+  font-size: 1.375rem;
+}
+.stages p {
+  grid-column: 2/4;
+  color: var(--muted);
+}
+.stages .state {
+  grid-area: 1/3;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--muted);
+}
+.stages .is-now .state {
+  color: var(--violet);
+}
+.track-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.track-more h2 {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  margin-bottom: 16px;
+}
+.pay-info,
+.note-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pay-info {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.nightcard .btn::before {
+  background: var(--lilac);
+}
+.nightcard .msg.bad {
+  color: #ffc9b8;
+}
+@media (hover: hover) {
+  .nightcard .btn:not(:disabled):hover {
+    color: var(--ink);
+  }
+}
+.code-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 8px;
+  padding: 10px 10px 10px 20px;
+  border-radius: 16px;
+  background: var(--mist);
+}
+.code-box .ref {
+  font-size: clamp(1.5rem, 7.4vw, 2rem);
+  white-space: nowrap;
+}
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 124px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--violet);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.copy svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.copy.copied {
+  background: var(--violet);
+  color: #fff;
+}
+@media (hover: hover) {
+  .copy:not(.copied):hover {
+    background: var(--ink);
+    color: #fff;
+  }
+}
+.one-line {
+  white-space: nowrap;
+}
+.pay-box > p + p {
+  margin-top: 12px;
+}
+.pay-box h2 {
+  margin-bottom: 16px;
+}
+.pay-box details {
+  margin-top: 18px;
+  padding: 0;
+  background: none;
+}
+.pay-box summary {
+  display: inline-block;
+  padding: 10px 0;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: underline;
+}
+.pay-box summary::before,
+.pay-box summary::after {
+  display: none;
+}
+.receipt {
+  margin-top: 22px;
+}
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 104px;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  border: 2px dashed var(--lilac);
+  border-radius: 16px;
+  cursor: pointer;
+}
+.drop > span {
+  min-width: 0;
+}
+.drop b,
+.drop .muted {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.drop img {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+}
+/* The real file input covers the box, so clicks, drops and the keyboard all reach it. */
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop:focus-within {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .drop:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}

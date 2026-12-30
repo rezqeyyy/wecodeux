@@ -1,0 +1,70 @@
+/* buttons fill in blocks, like pixels switching on */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.15s 0.1s;
+  text-align: center;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  translate: -101% 0;
+  transition: translate 0.42s steps(7);
+}
+.btn.light {
+  background: #fff;
+  color: var(--ink);
+}
+.btn.light::before {
+  background: var(--lilac);
+}
+.btn.outline {
+  background: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+  color: var(--ink);
+}
+.dark .btn.outline {
+  color: #fff;
+}
+.dark .btn.outline::before {
+  background: #fff;
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn:not(:disabled):active {
+  scale: 0.97;
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover::before {
+    translate: 0;
+  }
+  .btn.outline:not(:disabled):hover {
+    color: #fff;
+  }
+  .dark .btn.outline:not(:disabled):hover {
+    color: var(--ink);
+  }
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

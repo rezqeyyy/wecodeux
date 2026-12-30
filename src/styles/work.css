@@ -1,0 +1,43 @@
+/* work */
+.jobs a {
+  display: grid;
+  grid-template-columns: clamp(72px, 9vw, 132px) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px clamp(18px, 4vw, 64px);
+  align-items: center;
+  padding: 18px 0;
+  border-top: 2px solid var(--line);
+  text-decoration: none;
+}
+.pix {
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  border-radius: 18px;
+  display: block;
+  transition:
+    rotate 0.5s steps(4),
+    border-radius 0.3s;
+}
+.jobs strong {
+  font-size: clamp(1.75rem, 1rem + 2.7vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  transition: translate 0.35s var(--ease);
+}
+@media (hover: hover) {
+  .jobs a:hover .pix {
+    rotate: 90deg;
+  }
+  .jobs a:hover strong {
+    translate: 12px 0;
+  }
+}
+@media (max-width: 760px) {
+  .jobs a {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .jobs a span {
+    grid-column: 2;
+  }
+}
