@@ -11,3 +11,14 @@
 @import './preview.css';
 @import './admin.css';
 @import './motion.css';
+
+/* Promo announcement bar */
+.promobar {
+  background: var(--peach);
+  color: var(--night);
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 10px 16px;
+  line-height: 1.3;
+}

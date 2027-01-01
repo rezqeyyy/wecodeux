@@ -46,12 +46,12 @@ export default async function Home() {
         <Field />
         <section className="wrap lead" aria-label="Introduction">
           <h1>
-            Build your website. <b>See the price as you go.</b>
+            Build your website or app. <b>See the price as you go.</b>
           </h1>
           <div>
             <p>
-              Custom websites for small businesses. Choose a starting point, add what you need, and watch the
-              page take shape.
+              Custom websites and mobile apps — for your business, portfolio, event or anything you need.
+              Choose a starting point, add what you need, and watch it take shape.
             </p>
             <div className="acts">
               <Link className="btn light" href="/order">
