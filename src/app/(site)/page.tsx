@@ -40,6 +40,11 @@ const asks = [
 
 export default async function Home() {
   const [currency, prices, settings] = await Promise.all([getCurrency(), getPrices(), getSettings()]);
+  const startFrom = Math.min(...bases.map((b) => prices[b.id][currency]));
+  const askText = encodeURIComponent(
+    "Hi WeCodeUX, I want a website or app but I'm not sure which option fits. Here is what I have in mind: ",
+  );
+  const askHref = settings.whatsapp ? `https://wa.me/${settings.whatsapp}?text=${askText}` : '/contact';
   return (
     <>
       <div className="hero dark under-nav">
@@ -49,6 +54,9 @@ export default async function Home() {
             Build your website or app. <b>See the price as you go.</b>
           </h1>
           <div>
+            <p className="promo-pill">
+              Start from {money(startFrom, currency)} <span>· up to 10% off selected programs</span>
+            </p>
             <p>
               Custom websites and mobile apps — for your business, portfolio, event or anything you need.
               Choose a starting point, add what you need, and watch it take shape.
@@ -73,6 +81,12 @@ export default async function Home() {
             ))}
           </ul>
         </nav>
+        <p className="wrap more-ask">
+          Something else in mind — a portfolio, an event page or a mobile app?{' '}
+          <a href={askHref} target={settings.whatsapp ? '_blank' : undefined} rel={settings.whatsapp ? 'noopener' : undefined}>
+            Tell me what you need
+          </a>
+        </p>
       </div>
       <main id="main">
         <section className="band">

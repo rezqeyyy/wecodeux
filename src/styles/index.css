@@ -12,13 +12,31 @@
 @import './admin.css';
 @import './motion.css';
 
-/* Promo announcement bar */
-.promobar {
-  background: var(--peach);
+/* Promo pill + custom-request line in hero */
+.promo-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin-bottom: 16px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--lilac);
   color: var(--night);
-  text-align: center;
-  font-weight: 700;
   font-size: 0.95rem;
-  padding: 10px 16px;
-  line-height: 1.3;
+  font-weight: 700;
+}
+.promo-pill span { font-weight: 600; opacity: 0.78; }
+.more-ask {
+  padding-top: 2px;
+  padding-bottom: clamp(20px, 3vw, 40px);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 1.05rem;
+}
+.more-ask a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

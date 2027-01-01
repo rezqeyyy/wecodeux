@@ -17,7 +17,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <div className="promobar">Up to 10% off on selected features — see the full pricelist below</div>
       <Header />
       {children}
       <Curtain />
